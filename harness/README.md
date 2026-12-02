@@ -110,7 +110,7 @@ runs.
 | 3 | DD statements `TCATBALF`, `XREFFILE`, `ACCTFILE`, `DISCGRP`, `TRANSACT` | environment variables `DD_TCATBALF=...` etc. in `run_cobol.sh` | GnuCOBOL resolves `ASSIGN TO <name>` through `DD_<name>`, so the `SELECT`s stay unchanged |
 | 4 | VSAM KSDS files (incl. the XREF AIX path) | GnuCOBOL indexed files (Berkeley DB), built by `LOADDATA` with the same primary and alternate keys | No VSAM off-mainframe |
 | 5 | EBCDIC zoned decimal | compiled with `-fsign=EBCDIC` so signs are read and written as `{`/`}` overpunch, matching the ASCII sample files | Without it, GnuCOBOL uses ASCII sign nibbles and misreads the sample data |
-| 6 | Enterprise COBOL dialect | compiled with `-std=ibm` | Brings GnuCOBOL's behaviour closest to IBM's |
+| 6 | Mainframe COBOL dialect | compiled with `-std=ibm` | GnuCOBOL's dialect setting closest to the mainframe compiler |
 | 7 | XREF AIX is `NONUNIQUEKEY` (`app/jcl/XREFFILE.jcl`) | the alternate key is unique, as declared in the program's `SELECT` (no `WITH DUPLICATES`) | GnuCOBOL enforces the key as declared. All sample and test accounts have exactly one card |
 | 8 | Abend leaves the files open | GnuCOBOL prints `libcob: warning: implicit CLOSE ...` lines, which are recorded in `abend_default_missing/sysout.txt` | Runtime message only |
 
@@ -119,7 +119,7 @@ runs.
 * The run date is fixed to `2022071800`, the PARM in `app/jcl/INTCALC.jcl`.
   It only feeds `TRAN-ID`.
 * Overflow and truncation results come from GnuCOBOL 3.1.2 with `-std=ibm`.
-  IBM Enterprise COBOL also truncates high-order digits when there is no
+  The mainframe compiler also truncates high-order digits when there is no
   `ON SIZE ERROR`, but cases 108 and 109 have not been confirmed on a
   mainframe.
 * An empty TCATBAL file, or a TCATBAL account with no XREF or ACCT record,
