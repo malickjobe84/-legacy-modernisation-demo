@@ -6,7 +6,7 @@ All numbers below come from running `scripts/run_cobol.sh --check` and
 | What | Number |
 |---|---|
 | COBOL lines converted | 652 lines in `app/cbl/CBACT04C.cbl` (552 without comments and blank lines), 23 paragraphs |
-| Java lines written | 827 production lines in `java/src/main` (10 classes), 1,187 test lines in `java/src/test`, 61 in `java/pom.xml` |
+| Java lines written | 835 production lines in `java/src/main` (10 classes), 1,187 test lines in `java/src/test`, 61 in `java/pom.xml` |
 | Test cases | 75 JUnit test cases: 52 business-rule cases (rules 1–21 and section 4.4 of `INTCALC_DEEP_DIVE.md`), 7 decision cases, 14 zoned-decimal cases, 2 golden-master equivalence cases |
 | Accounts compared | 62 account records (61 in `main`, 1 in `abend_default_missing`) |
 | Records compared | 136 output records (74 interest transactions + 62 account records), 1,842 fields one by one, plus 197 job-log lines and 2 return codes |
