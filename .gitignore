@@ -7,3 +7,5 @@ batch-app/markers/*
 .DS_Store
 **/.DS_Store
 harness/build/
+java/target/
+__pycache__/
