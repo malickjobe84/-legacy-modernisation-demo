@@ -38,6 +38,7 @@ jobs:
             harness/expected
             harness/build/*/*.log
             harness/build/*/sysout.txt
+            harness/build/regenerated
             java/target/equivalence-report.txt
             java/target/surefire-reports
             java/target/golden
