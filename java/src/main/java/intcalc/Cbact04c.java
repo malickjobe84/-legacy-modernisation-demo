@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -262,7 +263,7 @@ public class Cbact04c {
         tranIdSuffix = (tranIdSuffix + 1) % 1_000_000;
         String timestamp = db2FormatTimestamp();
         Transaction transaction = new Transaction(
-                parmDate + String.format("%06d", tranIdSuffix),
+                parmDate + String.format(Locale.ROOT, "%06d", tranIdSuffix),
                 "01",
                 "0005",
                 "System",
@@ -328,7 +329,7 @@ public class Cbact04c {
     // Replaces Z-GET-DB2-FORMAT-TIMESTAMP: YYYY-MM-DD-HH.MM.SS.hh0000 (hundredths of a second, then 0000).
     private String db2FormatTimestamp() {
         LocalDateTime now = LocalDateTime.now(clock);
-        return String.format("%04d-%02d-%02d-%02d.%02d.%02d.%02d0000",
+        return String.format(Locale.ROOT, "%04d-%02d-%02d-%02d.%02d.%02d.%02d0000",
                 now.getYear(), now.getMonthValue(), now.getDayOfMonth(),
                 now.getHour(), now.getMinute(), now.getSecond(), now.getNano() / 10_000_000);
     }
@@ -348,7 +349,7 @@ public class Cbact04c {
     static String ioStatus04(String ioStatus) {
         boolean numeric = ioStatus.chars().allMatch(c -> c >= '0' && c <= '9');
         if (!numeric || ioStatus.charAt(0) == '9') {
-            return ioStatus.charAt(0) + String.format("%03d", ioStatus.charAt(1) & 0xFF);
+            return ioStatus.charAt(0) + String.format(Locale.ROOT, "%03d", ioStatus.charAt(1) & 0xFF);
         }
         return "00" + ioStatus;
     }
