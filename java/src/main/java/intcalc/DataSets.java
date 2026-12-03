@@ -210,12 +210,14 @@ class DataSets {
         return e instanceof NoSuchFileException ? FILE_NOT_FOUND : IO_ERROR;
     }
 
-    // Replaces loading a KSDS: one record per line, held in key order (first record wins on a duplicate key).
+    // Replaces loading a KSDS: one record per line, held in key order; a duplicate key fails the load, as REPRO would.
     private static TreeMap<String, String> loadByKey(Path file, int length, int keyLength) throws IOException {
         TreeMap<String, String> byKey = new TreeMap<>();
         for (String line : Files.readAllLines(file, StandardCharsets.ISO_8859_1)) {
             String rec = Records.pad(line, length);
-            byKey.putIfAbsent(rec.substring(0, keyLength), rec);
+            if (byKey.putIfAbsent(rec.substring(0, keyLength), rec) != null) {
+                throw new IOException("duplicate key " + rec.substring(0, keyLength) + " in " + file);
+            }
         }
         return byKey;
     }
