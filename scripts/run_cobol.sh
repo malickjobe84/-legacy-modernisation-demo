@@ -79,7 +79,11 @@ for s in "${SCENARIOS[@]}"; do run_scenario "$s"; done
 
 if [ "$CHECK" -eq 1 ]; then
   if ! diff -ru "$BASELINE/expected" "$EXPECTED"; then
+    rm -rf "$BUILD/regenerated"
+    mv "$EXPECTED" "$BUILD/regenerated"
+    cp -a "$BASELINE/expected" "$EXPECTED"
     echo "FAIL: regenerated golden master differs from committed harness/expected" >&2
+    echo "      (committed files restored; regenerated output kept in harness/build/regenerated)" >&2
     exit 1
   fi
   echo "OK: regenerated golden master matches committed harness/expected"

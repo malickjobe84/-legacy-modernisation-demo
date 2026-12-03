@@ -1,4 +1,4 @@
-name: CBACT04C golden master
+name: CBACT04C COBOL vs Java
 
 on:
   push:
@@ -7,25 +7,38 @@ on:
   workflow_dispatch:
 
 jobs:
-  golden-master:
+  cobol-vs-java:
     runs-on: ubuntu-latest
     # Pinned image so the GnuCOBOL version (3.1.2) matches the one that
     # produced harness/expected.
     container: ubuntu:22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install GnuCOBOL
+      - name: Install GnuCOBOL, Python and Maven
         run: |
           apt-get update -qq
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gnucobol3 python3
-      - name: Build, run CBACT04C and compare with harness/expected
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            gnucobol3 python3 maven ca-certificates
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: java/pom.xml
+      - name: Run the COBOL and compare with harness/expected
         run: scripts/run_cobol.sh --check
-      - name: Upload regenerated golden master
+      - name: Run the Java on the same inputs and compare with the COBOL output
+        run: scripts/run_java.sh
+      - name: Upload outputs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cbact04c-golden-master
+          name: cbact04c-cobol-vs-java
           path: |
             harness/expected
             harness/build/*/*.log
             harness/build/*/sysout.txt
+            harness/build/regenerated
+            java/target/equivalence-report.txt
+            java/target/surefire-reports
+            java/target/golden
