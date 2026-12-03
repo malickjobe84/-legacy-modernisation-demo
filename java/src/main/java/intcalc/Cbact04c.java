@@ -254,7 +254,7 @@ public class Cbact04c {
 
     // Replaces COMPUTE WS-MONTHLY-INT = (TRAN-CAT-BAL * DIS-INT-RATE) / 1200 (no ROUNDED, no ON SIZE ERROR).
     static BigDecimal monthlyInterest(BigDecimal balance, BigDecimal yearlyRate) {
-        BigDecimal exact = balance.multiply(yearlyRate).divide(TWELVE_HUNDRED, 2, RoundingMode.DOWN);
+        BigDecimal exact = balance.multiply(yearlyRate).divide(TWELVE_HUNDRED, 2, RoundingMode.HALF_UP);
         return Zoned.fit(exact, 9, 2);
     }
 
