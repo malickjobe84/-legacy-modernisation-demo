@@ -6,7 +6,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -174,9 +173,7 @@ class DataSets {
             for (String rec : accounts.values()) {
                 lines.add(rec.stripTrailing());
             }
-            Path saved = paths.acctfile().resolveSibling(paths.acctfile().getFileName() + ".new");
-            Files.write(saved, lines, StandardCharsets.ISO_8859_1);
-            Files.move(saved, paths.acctfile(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            Files.write(paths.acctfile(), lines, StandardCharsets.ISO_8859_1);
             accounts = null;
             return OK;
         } catch (IOException e) {
