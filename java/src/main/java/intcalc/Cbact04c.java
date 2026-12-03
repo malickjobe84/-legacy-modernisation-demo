@@ -146,7 +146,7 @@ public class Cbact04c {
         }
     }
 
-    // Replaces 0200-DISCGRP-OPEN (the message names the wrong file, as in the COBOL: decision D4).
+    // Replaces 0200-DISCGRP-OPEN (the message names the wrong file, as in the COBOL: decision D3).
     private void openDiscgrpFile() {
         String status = files.openDiscgrp();
         if (!status.equals(DataSets.OK)) {
